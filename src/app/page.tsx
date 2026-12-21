@@ -51,7 +51,7 @@ function About() {
           </span>
         ))}
       </div>
-      <SocialLinks className="-ml-1.5 lg:hidden" />
+      <SocialLinks className="-ml-2 lg:hidden" />
     </section>
   );
 }

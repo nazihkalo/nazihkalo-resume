@@ -60,13 +60,13 @@ function useActiveSection(sections: readonly PageSection[]) {
 export function SocialLinks({ className }: { className?: string }) {
   const { email, social } = RESUME_DATA.contact;
   const linkClass =
-    "rounded-md p-1.5 text-gray-500 transition-colors hover:bg-brand-soft hover:text-brand";
+    "flex size-8 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-brand-soft hover:text-brand";
 
   return (
     <ul className={cn("flex list-none gap-x-1 p-0", className)}>
       <li>
         <a className={linkClass} href={`mailto:${email}`} aria-label="Email">
-          <MailIcon className="size-4" aria-hidden="true" />
+          <MailIcon className="size-4 shrink-0" aria-hidden="true" />
         </a>
       </li>
       {social.map(({ name, url, icon: Icon }) => (
@@ -78,7 +78,7 @@ export function SocialLinks({ className }: { className?: string }) {
             rel="noopener noreferrer"
             aria-label={name}
           >
-            <Icon className="size-4" aria-hidden="true" />
+            <Icon className="size-4 shrink-0" aria-hidden="true" />
           </a>
         </li>
       ))}
@@ -180,7 +180,7 @@ export function PageShell({ sections, crossLink, children }: PageShellProps) {
         </div>
 
         <div className="space-y-2">
-          <SocialLinks className="-ml-1.5" />
+          <SocialLinks className="-ml-2" />
           <p className="font-mono text-xs text-gray-500">
             {RESUME_DATA.location}
           </p>
