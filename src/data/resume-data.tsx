@@ -9,11 +9,10 @@ export const RESUME_DATA = {
     "Data scientist and engineer building LLM agents, evaluation systems and training data pipelines.",
   summary:
     "Data science lead and engineer who has worked across the model lifecycle: labeling and ground truth quality at Scale AI, dataset-to-deployment ownership at Hive, recommender systems at CyberConnect, and LLM agents and experimentation at Phantom. Focused on evaluation, data quality and post-training.",
-  intro: [
-    "I'm Head of Data Science at Phantom, where I led the build of a multi-agent system that plans, runs and cross-checks analyses, along with the experimentation platform behind hundreds of A/B tests a quarter.",
-    "Before that I built recommender systems at CyberConnect and worked on training data at Scale AI and Hive. At Hive, error mining and label audits raised a moderation model's F1 by 24%.",
-    "My master's at UChicago was in data science, with projects in deep reinforcement learning, NLP and computer vision. I'm now getting back to hands-on model training, and I'm most interested in post-training, evals and data quality.",
-  ],
+  headline:
+    "I build LLM agents, and the evals and data systems that make them reliable.",
+  intro:
+    "Head of Data Science at Phantom. I'm getting back to hands-on model training, with a focus on post-training, evals and data quality.",
   avatarUrl: "/me.jpeg",
   personalWebsiteUrl: "https://nazih.fyi",
   contact: {
@@ -183,9 +182,11 @@ export const RESUME_DATA = {
     "TypeScript/React",
   ],
   // `kind` groups projects on the landing page; `onResume` selects the resume subset.
+  // `image` is optional: cards without one show an icon tile instead.
   projects: [
     {
       title: "YC Search",
+      image: "/projects/yc-search.jpg",
       year: "2026",
       kind: "applied",
       onResume: true,
@@ -200,6 +201,7 @@ export const RESUME_DATA = {
     },
     {
       title: "TabPFN for Google Sheets",
+      image: "/projects/tabpfn-sheets.jpg",
       year: "2026",
       kind: "applied",
       onResume: true,
@@ -240,6 +242,7 @@ export const RESUME_DATA = {
     },
     {
       title: "Financial News Sentiment",
+      image: "/projects/financial-sentiment.jpg",
       year: "2020",
       kind: "training",
       onResume: true,
@@ -253,6 +256,7 @@ export const RESUME_DATA = {
     },
     {
       title: "Deep RL for Ms. Pac-Man",
+      image: "/projects/pacman-rl.jpg",
       year: "2020",
       kind: "training",
       onResume: true,
@@ -266,6 +270,7 @@ export const RESUME_DATA = {
     },
     {
       title: "Steel Defect Detection",
+      image: "/projects/steel-defects.jpg",
       year: "2020",
       kind: "training",
       onResume: true,
@@ -279,6 +284,7 @@ export const RESUME_DATA = {
     },
     {
       title: "Semantic Scholar Graph",
+      image: "/projects/semantic-scholar.jpg",
       year: "2020",
       kind: "training",
       onResume: true,

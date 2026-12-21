@@ -6,8 +6,10 @@ Built with Next.js 14, React, TypeScript, Tailwind CSS, shadcn/ui, and Matter.js
 
 ## Pages
 
-- **`/`** — Short bio, projects grouped into applied AI and model training, an experience summary, and the simulation playground
-- **`/resume`** — Full resume: work experience, education, skills, and selected projects. Prints as a clean two-page CV
+- **`/`** — Short intro, project cards grouped into applied AI and model training, an experience timeline, and the simulation playground
+- **`/resume`** — Work experience, education, skills, and selected projects. Prints as a two-page CV with name, contact details and summary added
+
+Both pages share a sticky table of contents on the left at desktop widths (a top bar on smaller screens) that highlights the section in view.
 
 The playground is hidden on small screens and when reduced motion is requested, and only starts once scrolled into view.
 
@@ -47,7 +49,7 @@ All simulations cap at **5,000 observations** to prevent client-side performance
 
 ## Content
 
-All site and resume content lives in a single config file: [`src/data/resume-data.tsx`](./src/data/resume-data.tsx). Company logos are stored in [`public/logos/`](./public/logos/).
+All site and resume content lives in a single config file: [`src/data/resume-data.tsx`](./src/data/resume-data.tsx). Company logos are stored in [`public/logos/`](./public/logos/) and project card images in [`public/projects/`](./public/projects/). A project without an `image` shows a drawn tile defined in `ProjectGrid.tsx`.
 
 ## Getting Started
 
