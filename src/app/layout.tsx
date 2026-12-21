@@ -1,14 +1,35 @@
 import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-
-import "./globals.css";
 import React from "react";
-import { SimulationPanel } from "@/components/SimulationPanel";
+
+import { RESUME_DATA } from "@/data/resume-data";
+import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(RESUME_DATA.personalWebsiteUrl),
+  title: {
+    default: RESUME_DATA.name,
+    template: `%s | ${RESUME_DATA.name}`,
+  },
+  description: RESUME_DATA.about,
+  openGraph: {
+    title: RESUME_DATA.name,
+    description: RESUME_DATA.about,
+    type: "profile",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: RESUME_DATA.name,
+    description: RESUME_DATA.about,
+  },
+};
 
 export default function RootLayout({
   children,
@@ -17,10 +38,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.className}>
-      <body>
-        <SimulationPanel />
-        {children}
-      </body>
+      <body>{children}</body>
       <Analytics />
     </html>
   );

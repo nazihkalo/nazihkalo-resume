@@ -115,7 +115,7 @@ function ProjectCard({ title, description, tags, link }: ProjectCardProps) {
 }
 
 interface ProjectsProps {
-  projects: (typeof RESUME_DATA)["projects"];
+  projects: readonly (typeof RESUME_DATA)["projects"][number][];
 }
 
 /**
@@ -123,9 +123,9 @@ interface ProjectsProps {
  */
 export function Projects({ projects }: ProjectsProps) {
   return (
-    <Section className="print-force-new-page scroll-mb-16 print:space-y-4 print:pt-12">
+    <Section className="scroll-mb-16 print:space-y-2">
       <h2 className="text-xl font-bold" id="side-projects">
-        Side projects
+        Projects
       </h2>
       <div
         className="-mx-3 grid grid-cols-1 gap-3 print:grid-cols-3 print:gap-2 md:grid-cols-2 lg:grid-cols-3"
@@ -135,7 +135,7 @@ export function Projects({ projects }: ProjectsProps) {
         {projects.map((project) => (
           <article
             key={project.title}
-            className="h-full" // Added h-full here
+            className="h-full"
           >
             <ProjectCard
               title={project.title}

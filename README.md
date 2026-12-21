@@ -1,21 +1,19 @@
-# Nazih Kalo — Interactive Resume
+# Nazih Kalo — Personal Site
 
-A personal resume website with interactive statistical simulations running alongside the CV content.
+Landing page and resume, with interactive statistical simulations.
 
 Built with Next.js 14, React, TypeScript, Tailwind CSS, shadcn/ui, and Matter.js. Deployed on Vercel.
 
-## Layout
+## Pages
 
-The page is split into two panels on desktop:
+- **`/`** — Short bio, projects grouped into applied AI and model training, an experience summary, and the simulation playground
+- **`/resume`** — Full resume: work experience, education, skills, and selected projects. Prints as a clean two-page CV
 
-- **Left** — Resume content: work experience with company logos, education, skills, and projects
-- **Right** — Scrollable simulation panel with three interactive statistical demonstrations
-
-On smaller screens the simulations are hidden and the resume displays in a standard single-column layout. Print view renders a clean, centered CV with no simulations.
+The playground is hidden on small screens and when reduced motion is requested, and only starts once scrolled into view.
 
 ## Statistical Simulations
 
-The right panel contains three interactive simulations that generate real observed data and compare it against theoretical distributions:
+The playground contains three interactive simulations that generate real observed data and compare it against theoretical distributions:
 
 ### Galton Board (Binomial → Normal)
 
@@ -47,9 +45,9 @@ Generates exponentially distributed inter-arrival times and plots them as a hist
 
 All simulations cap at **5,000 observations** to prevent client-side performance issues. Parameters are adjustable in real time via sliders; changing a parameter resets and restarts the simulation.
 
-## Resume Data
+## Content
 
-All resume content lives in a single config file: [`src/data/resume-data.tsx`](./src/data/resume-data.tsx). Company logos are stored in [`public/logos/`](./public/logos/).
+All site and resume content lives in a single config file: [`src/data/resume-data.tsx`](./src/data/resume-data.tsx). Company logos are stored in [`public/logos/`](./public/logos/).
 
 ## Getting Started
 

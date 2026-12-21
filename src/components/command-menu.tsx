@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 import {
   CommandDialog,
@@ -19,6 +20,8 @@ interface Props {
 }
 
 export const CommandMenu = ({ links }: Props) => {
+  const router = useRouter();
+  const onResume = usePathname() === "/resume";
   const [open, setOpen] = React.useState(false);
   const [isMac, setIsMac] = React.useState(false);
 
@@ -63,11 +66,21 @@ export const CommandMenu = ({ links }: Props) => {
             <CommandItem
               onSelect={() => {
                 setOpen(false);
-                window.print();
+                router.push(onResume ? "/" : "/resume");
               }}
             >
-              <span>Print</span>
+              <span>{onResume ? "Go to home page" : "View resume"}</span>
             </CommandItem>
+            {onResume && (
+              <CommandItem
+                onSelect={() => {
+                  setOpen(false);
+                  window.print();
+                }}
+              >
+                <span>Print resume</span>
+              </CommandItem>
+            )}
           </CommandGroup>
           <CommandGroup heading="Links">
             {links.map(({ url, title }) => (
