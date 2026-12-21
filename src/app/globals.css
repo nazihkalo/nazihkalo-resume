@@ -33,6 +33,10 @@
     --ring: 224 71.4% 4.1%;
 
     --radius: 0.5rem;
+
+    /* Indigo accent, shared with the simulation sliders */
+    --brand: 243 75% 59%;
+    --brand-soft: 238 100% 97%;
   }
 
   .dark {
@@ -70,11 +74,23 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+  }
+  ::selection {
+    background: hsl(var(--brand) / 0.18);
   }
 }
 
 .print-force-new-page {
   page-break-before: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

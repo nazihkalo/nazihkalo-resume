@@ -53,7 +53,7 @@ function WorkPeriod({ start, end }: WorkPeriodProps) {
       className="text-sm tabular-nums text-gray-500"
       aria-label={`Employment period: ${start} to ${end ?? "Present"}`}
     >
-      {start} - {end ?? "Present"}
+      {start === end ? start : `${start} - ${end ?? "Present"}`}
     </div>
   );
 }

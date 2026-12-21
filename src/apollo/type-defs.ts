@@ -14,9 +14,6 @@ export class Contact {
   @Field(() => String)
   email: string;
 
-  @Field(() => String)
-  tel: string;
-
   @Field(() => [Social])
   social: Social[];
 }

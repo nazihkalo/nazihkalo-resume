@@ -4,7 +4,7 @@ import { RESUME_DATA } from "../data/resume-data";
 
 export const runtime = "edge";
 
-export const alt = "Minimalist Resume";
+export const alt = RESUME_DATA.name;
 export const size = {
   width: 1200,
   height: 630,
@@ -36,7 +36,7 @@ export default async function Image() {
           }}
         >
           <img
-            src={RESUME_DATA.avatarUrl}
+            src={`${RESUME_DATA.personalWebsiteUrl}${RESUME_DATA.avatarUrl}`}
             alt={RESUME_DATA.name}
             style={{
               width: "150px",

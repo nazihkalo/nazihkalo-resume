@@ -237,39 +237,56 @@ function ExponentialCard({ width: cardW }: { width: number }) {
   );
 }
 
-// ─── Main Panel ──────────────────────────────────────────
+// ─── Playground grid ─────────────────────────────────────
+const GRID_GAP = 16;
+
+/**
+ * Three simulations side by side. Hidden on small screens, and only started
+ * once scrolled into view so they cost nothing while the reader is elsewhere.
+ */
 export function SimulationPanel() {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [panelWidth, setPanelWidth] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [cardWidth, setCardWidth] = useState(0);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
     function measure() {
-      if (panelRef.current) setPanelWidth(panelRef.current.offsetWidth);
+      const width = grid!.offsetWidth;
+      setCardWidth(width > 0 ? Math.floor((width - 2 * GRID_GAP) / 3) : 0);
     }
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
 
-  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return null;
-  }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setStarted(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(grid);
+
+    return () => {
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div
-      ref={panelRef}
-      className="fixed right-0 top-0 hidden h-screen w-[42vw] max-w-[560px] overflow-y-auto overscroll-contain p-4 pb-16 lg:block print:hidden"
-      style={{ zIndex: 20 }}
+      ref={gridRef}
+      className="grid min-h-[560px] grid-cols-3 items-start"
+      style={{ gap: GRID_GAP }}
     >
-      <div className="space-y-4">
-        {panelWidth > 0 && (
-          <>
-            <GaltonCard width={panelWidth} />
-            <PoissonCard width={panelWidth} />
-            <ExponentialCard width={panelWidth} />
-          </>
-        )}
-      </div>
+      {started && cardWidth > 0 && (
+        <>
+          <GaltonCard width={cardWidth} />
+          <PoissonCard width={cardWidth} />
+          <ExponentialCard width={cardWidth} />
+        </>
+      )}
     </div>
   );
 }

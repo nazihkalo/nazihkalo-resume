@@ -1,4 +1,4 @@
-import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
+import { GlobeIcon, MailIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RESUME_DATA } from "@/data/resume-data";
@@ -8,7 +8,7 @@ interface LocationLinkProps {
   locationLink: typeof RESUME_DATA.locationLink;
 }
 
-function LocationLink({ location, locationLink }: LocationLinkProps) {
+export function LocationLink({ location, locationLink }: LocationLinkProps) {
   return (
     <p className="max-w-md items-center text-pretty font-mono text-xs text-foreground">
       <a
@@ -51,7 +51,7 @@ interface ContactButtonsProps {
   personalWebsiteUrl?: string;
 }
 
-function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
+export function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
   return (
     <div
       className="flex gap-x-1 pt-1 font-mono text-sm text-foreground/80 print:hidden"
@@ -70,13 +70,6 @@ function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
           href={`mailto:${contact.email}`}
           icon={MailIcon}
           label="Email"
-        />
-      )}
-      {contact.tel && (
-        <SocialButton
-          href={`tel:${contact.tel}`}
-          icon={PhoneIcon}
-          label="Phone"
         />
       )}
       {contact.social.map((social) => (
@@ -121,16 +114,7 @@ function PrintContact({ contact, personalWebsiteUrl }: PrintContactProps) {
           >
             {contact.email}
           </a>
-          <span aria-hidden="true">/</span>
         </>
-      )}
-      {contact.tel && (
-        <a
-          className="underline hover:text-foreground/70"
-          href={`tel:${contact.tel}`}
-        >
-          {contact.tel}
-        </a>
       )}
     </div>
   );
@@ -169,7 +153,7 @@ export function Header() {
         />
       </div>
 
-      <Avatar className="size-28" aria-hidden="true">
+      <Avatar className="size-28 print:hidden" aria-hidden="true">
         <AvatarImage
           alt={`${RESUME_DATA.name}'s profile picture`}
           src={RESUME_DATA.avatarUrl}
