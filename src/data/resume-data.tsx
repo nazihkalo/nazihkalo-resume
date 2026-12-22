@@ -54,7 +54,7 @@ export const RESUME_DATA = {
   work: [
     {
       company: "Phantom",
-      link: "https://phantom.app",
+      link: "https://phantom.com",
       logo: "/logos/Phantom-Icon_Transparent_Purple.svg",
       badges: ["SF / NYC", "LLM Agents", "Evaluation", "Experimentation", "Python"],
       title: "Head of Data Science",
@@ -77,7 +77,8 @@ export const RESUME_DATA = {
     },
     {
       company: "CyberConnect",
-      link: "https://cyberconnect.me",
+      // The company site is offline, so the name is shown without a link
+      link: null,
       logo: "/logos/cyber_logo.svg",
       badges: ["San Francisco", "Recommenders", "Embeddings", "Python", "Spark"],
       title: "Head of Data",

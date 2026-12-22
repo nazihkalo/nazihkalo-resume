@@ -15,6 +15,69 @@ const SECTIONS = [
 
 const SECTION_CLASS = "scroll-mt-20 lg:scroll-mt-16";
 
+/** Intro text with the current company's name replaced by its logo and link */
+function Intro() {
+  const { company, link, logo } = RESUME_DATA.work[0];
+  const [before, ...after] = RESUME_DATA.intro.split(company);
+
+  if (after.length === 0) return <>{before}</>;
+
+  return (
+    <>
+      {before}
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="whitespace-nowrap font-medium text-foreground underline decoration-gray-300 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+      >
+        <Image
+          src={logo}
+          alt=""
+          width={20}
+          height={20}
+          className="mr-1.5 inline-block size-5 align-[-0.2em]"
+        />
+        {company}
+      </a>
+      {after.join(company)}
+    </>
+  );
+}
+
+function PreviousCompany({
+  company,
+  link,
+  logo,
+}: (typeof RESUME_DATA)["work"][number]) {
+  const className = "inline-flex items-center gap-x-1.5";
+  const content = (
+    <>
+      <Image
+        src={logo}
+        alt=""
+        width={16}
+        height={16}
+        className="size-4 rounded-sm"
+      />
+      {company}
+    </>
+  );
+
+  if (!link) return <span className={className}>{content}</span>;
+
+  return (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${className} underline decoration-gray-300 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand`}
+    >
+      {content}
+    </a>
+  );
+}
+
 function About() {
   const previousRoles = RESUME_DATA.work.slice(1);
 
@@ -32,23 +95,14 @@ function About() {
         {RESUME_DATA.headline}
       </h1>
       <p className="max-w-xl text-pretty text-lg leading-relaxed text-foreground/80">
-        {RESUME_DATA.intro}
+        <Intro />
       </p>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
         <span className="font-mono text-xs uppercase tracking-widest">
           Previously
         </span>
-        {previousRoles.map(({ company, logo }) => (
-          <span key={company} className="inline-flex items-center gap-x-1.5">
-            <Image
-              src={logo}
-              alt=""
-              width={16}
-              height={16}
-              className="size-4 rounded-sm"
-            />
-            {company}
-          </span>
+        {previousRoles.map((role) => (
+          <PreviousCompany key={role.company} {...role} />
         ))}
       </div>
       <SocialLinks className="-ml-2 lg:hidden" />

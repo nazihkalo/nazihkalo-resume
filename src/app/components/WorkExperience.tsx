@@ -68,14 +68,8 @@ interface CompanyLinkProps {
  * Renders company name with optional logo and link
  */
 function CompanyLink({ company, link, logo }: CompanyLinkProps) {
-  return (
-    <a
-      className="inline-flex items-center gap-x-1.5 hover:underline"
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${company} company website`}
-    >
+  const content = (
+    <>
       {logo && (
         <Image
           src={logo}
@@ -86,6 +80,22 @@ function CompanyLink({ company, link, logo }: CompanyLinkProps) {
         />
       )}
       {company}
+    </>
+  );
+
+  if (!link) {
+    return <span className="inline-flex items-center gap-x-1.5">{content}</span>;
+  }
+
+  return (
+    <a
+      className="inline-flex items-center gap-x-1.5 hover:underline"
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${company} company website`}
+    >
+      {content}
     </a>
   );
 }
