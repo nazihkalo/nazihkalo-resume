@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ExternalLinkIcon, FileTextIcon, PlayIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { GitHubIcon } from "@/components/icons";
+import { GitHubIcon, ProductHuntIcon } from "@/components/icons";
 import { RESUME_DATA } from "@/data/resume-data";
 
 type Project = (typeof RESUME_DATA)["projects"][number];
@@ -12,11 +12,12 @@ const GROUPS = [
   { kind: "training", heading: "Model training" },
 ] as const;
 
-const LINK_ICONS: Record<Project["link"]["label"], LinkIcon> = {
+const LINK_ICONS: Record<Project["link"]["label"] | "Product Hunt", LinkIcon> = {
   "Live app": ExternalLinkIcon,
   "Demo video": PlayIcon,
   "Write-up": FileTextIcon,
   Code: GitHubIcon,
+  "Product Hunt": ProductHuntIcon,
 };
 
 /** Top-ranked pitch and its scores from the last optimizer run in the repo */
@@ -162,6 +163,9 @@ function ProjectCard({ project }: { project: Project }) {
         </ul>
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
           <ProjectLink href={link.href} label={link.label} />
+          {"launch" in project && (
+            <ProjectLink href={project.launch} label="Product Hunt" />
+          )}
           {"source" in project && (
             <ProjectLink href={project.source} label="Code" />
           )}

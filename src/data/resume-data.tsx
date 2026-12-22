@@ -178,7 +178,24 @@ export const RESUME_DATA = {
   ],
   // `kind` groups projects on the landing page; `onResume` selects the resume subset.
   // `image` is optional: cards without one show an icon tile instead.
+  // `launch` is an optional Product Hunt link.
   projects: [
+    {
+      title: "What Companies Use",
+      image: "/projects/what-companies-use.jpg",
+      year: "2026",
+      kind: "applied",
+      onResume: true,
+      techStack: ["Web Crawling", "LLM Validation", "Entity Resolution", "Postgres"],
+      description:
+        "Which tools 26,000+ companies use, with a public source for every entry. Crawls customer stories and subprocessor lists, checks disclosures with an LLM, and merges duplicate tool names at 99.5% precision and 89% recall on 479 labels.",
+      link: {
+        label: "Live app",
+        href: "https://whatcompaniesuse.com",
+      },
+      launch: "https://www.producthunt.com/products/what-companies-use",
+      source: "https://github.com/nazihkalo/yc_search/tree/main/sites/stack",
+    },
     {
       title: "YC Search",
       image: "/projects/yc-search.jpg",
