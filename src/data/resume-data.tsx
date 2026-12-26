@@ -226,6 +226,7 @@ export const RESUME_DATA = {
         label: "Live app",
         href: "https://terminal.nazih.fyi",
       },
+      source: "https://github.com/nazihkalo/agentic-trading-terminal",
     },
     {
       title: "TabPFN for Google Sheets",
