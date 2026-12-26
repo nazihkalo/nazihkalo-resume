@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLinkIcon, FileTextIcon, PlayIcon } from "lucide-react";
+import { ExternalLinkIcon, FileTextIcon, Gamepad2Icon, PlayIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { GitHubIcon, ProductHuntIcon } from "@/components/icons";
 import { RESUME_DATA } from "@/data/resume-data";
@@ -10,11 +10,13 @@ type LinkIcon = React.ComponentType<{ className?: string }>;
 const GROUPS = [
   { kind: "applied", heading: "Applied AI" },
   { kind: "training", heading: "Model training" },
+  { kind: "game", heading: "Games" },
 ] as const;
 
 const LINK_ICONS: Record<Project["link"]["label"] | "Product Hunt", LinkIcon> = {
   "Live app": ExternalLinkIcon,
   "Demo video": PlayIcon,
+  "Play game": Gamepad2Icon,
   "Write-up": FileTextIcon,
   Code: GitHubIcon,
   "Product Hunt": ProductHuntIcon,

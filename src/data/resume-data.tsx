@@ -309,5 +309,20 @@ export const RESUME_DATA = {
         href: "https://github.com/nazihkalo/Semantic-Scholar-PySpark",
       },
     },
+    {
+      title: "Beirut Standoff",
+      image: "/projects/beirut-standoff.jpg",
+      year: "2026",
+      kind: "game",
+      onResume: true,
+      techStack: ["three.js", "JavaScript", "OpenStreetMap", "Cloudflare Workers"],
+      description:
+        "A 3D browser game on the real streets of central Beirut, built from open map data. A fictional standoff inspired by the December 2026 protests.",
+      link: {
+        label: "Play game",
+        href: "https://beirutstandoff.app",
+      },
+      source: "https://github.com/nazihkalo/beirut-standoff",
+    },
   ],
 } as const;
