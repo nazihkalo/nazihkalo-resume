@@ -222,6 +222,10 @@ export const RESUME_DATA = {
       techStack: ["LLM Agents", "Tool Calling", "Generative UI", "Next.js"],
       description:
         "Chat-first terminal for on-chain trading. An agent with 13 tools answers with live charts, news and trade tickets. It can't trade by itself: only the user's wallet can sign.",
+      link: {
+        label: "Live app",
+        href: "https://terminal.nazih.fyi",
+      },
     },
     {
       title: "TabPFN for Google Sheets",
