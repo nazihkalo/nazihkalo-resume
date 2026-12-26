@@ -180,6 +180,7 @@ export const RESUME_DATA = {
   // `kind` groups projects on the landing page; `onResume` selects the resume subset.
   // `image` is optional: cards without one show an icon tile instead.
   // `launch` is an optional Product Hunt link.
+  // `link` is optional: leave it out for private projects.
   projects: [
     {
       title: "What Companies Use",
@@ -211,6 +212,21 @@ export const RESUME_DATA = {
         href: "https://ycsearch.com",
       },
       source: "https://github.com/nazihkalo/yc_search",
+    },
+    {
+      title: "Agentic Trading Terminal",
+      image: "/projects/trading-terminal.jpg",
+      year: "2026",
+      kind: "applied",
+      onResume: true,
+      techStack: ["LLM Agents", "Tool Calling", "Generative UI", "Next.js"],
+      description:
+        "Chat-first terminal for on-chain trading. An agent with 13 tools answers with live charts, news and trade tickets. It can't trade by itself: only the user's wallet can sign.",
+      link: {
+        label: "Live app",
+        href: "https://terminal.nazih.fyi",
+      },
+      source: "https://github.com/nazihkalo/agentic-trading-terminal",
     },
     {
       title: "TabPFN for Google Sheets",

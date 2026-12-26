@@ -13,7 +13,9 @@ const GROUPS = [
   { kind: "game", heading: "Games" },
 ] as const;
 
-const LINK_ICONS: Record<Project["link"]["label"] | "Product Hunt", LinkIcon> = {
+type ProjectLinkLabel = Extract<Project, { link: unknown }>["link"]["label"];
+
+const LINK_ICONS: Record<ProjectLinkLabel | "Product Hunt", LinkIcon> = {
   "Live app": ExternalLinkIcon,
   "Demo video": PlayIcon,
   "Play game": Gamepad2Icon,
@@ -128,20 +130,29 @@ function ProjectVisual({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const { title, year, description, techStack, link } = project;
+  const { title, year, description, techStack } = project;
+  const link = "link" in project ? project.link : undefined;
+  const visualClass =
+    "relative block aspect-video overflow-hidden border-b bg-gray-50";
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-white transition-shadow hover:shadow-md">
-      <a
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative block aspect-video overflow-hidden border-b bg-gray-50"
-      >
-        <ProjectVisual project={project} />
-      </a>
+      {link ? (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          className={visualClass}
+        >
+          <ProjectVisual project={project} />
+        </a>
+      ) : (
+        <div className={visualClass}>
+          <ProjectVisual project={project} />
+        </div>
+      )}
       <div className="flex flex-1 flex-col gap-y-3 p-4">
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between gap-x-3">
@@ -163,8 +174,8 @@ function ProjectCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-wrap gap-2 pt-1">
-          <ProjectLink href={link.href} label={link.label} />
+        <div className="mt-auto flex flex-wrap gap-2 pt-1 empty:hidden">
+          {link && <ProjectLink href={link.href} label={link.label} />}
           {"launch" in project && (
             <ProjectLink href={project.launch} label="Product Hunt" />
           )}
